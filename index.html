@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8e1e9">
+  <meta name="description" content="A little birthday surprise made with love for Zainab.">
+  <title>For Zainab ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink:#f4c4d5; --rose:#d985a4; --lav:#ded0f3; --cream:#fff9f2;
+      --gold:#d7b875; --sage:#cbd9c2; --ink:#725465; --deep:#9f687f;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; min-height:100vh; color:var(--ink);
+      font-family:'DM Sans',sans-serif;
+      background:linear-gradient(135deg,#fff6f1,#fbe3ed,#eee8fb,#fff7e9);
+      background-size:300% 300%; animation:bgshift 18s ease infinite;
+      overflow-x:hidden;
+    }
+    @keyframes bgshift { 0%,100%{background-position:0 0} 50%{background-position:100% 100%} }
+    #decor { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+    .float { position:absolute; bottom:-90px; opacity:.75; animation:floatUp linear infinite; }
+    @keyframes floatUp { to{transform:translateY(-120vh) rotate(35deg);opacity:0} }
+    main { position:relative; z-index:1; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:72px 14px 34px; }
+    .screen { display:none; width:100%; max-width:590px; text-align:center; }
+    .screen.active { display:block; animation:screenIn .7s ease both; }
+    @keyframes screenIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    .card { background:#fffaf4ef; border:1px solid #fff; border-radius:30px; padding:clamp(22px,5vw,36px); box-shadow:0 18px 60px #a77b941c; backdrop-filter:blur(12px); }
+    .script { font-family:'Great Vibes',cursive; font-size:clamp(3.2rem,12vw,5.2rem); line-height:1.12; color:#c87596; margin:13px 0; }
+    .heading { font-family:'Playfair Display',serif; color:#9e687f; font-size:clamp(1.55rem,6vw,2.25rem); margin:12px 0; }
+    .small { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:#b17c94; font-weight:700; }
+    p { font-size:15px; line-height:1.85; }
+    button { border:0; border-radius:40px; padding:14px 23px; margin:8px; background:linear-gradient(120deg,#e99eb9,#c7afe9); color:#fff; font:700 13px 'DM Sans',sans-serif; letter-spacing:.5px; cursor:pointer; box-shadow:0 7px 20px #cb8caa44; transition:transform .25s,box-shadow .25s; }
+    button:hover { transform:translateY(-3px); box-shadow:0 11px 24px #cb8caa66; }
+    button:active { transform:scale(.97); }
+    button:focus-visible, .gift:focus-visible { outline:3px solid #b77a9a; outline-offset:4px; }
+    .flower { font-size:30px; display:inline-block; animation:sway 3s ease-in-out infinite; }
+    @keyframes sway { 50%{transform:rotate(10deg) translateY(-4px)} }
+    .cake { font-size:86px; margin:14px; display:inline-block; animation:bounce 2s ease-in-out infinite; }
+    @keyframes bounce { 50%{transform:translateY(-10px)} }
+    hr { border:0; border-top:1px solid #eed9e2; margin:22px 0; }
+    .message { background:#fff4f7; border:1px dashed #e6b8ca; border-radius:22px; padding:19px; }
+    .photo-frame { min-height:150px; margin:15px auto; padding:9px; border:1px solid #efd9e3; border-radius:22px; background:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .photo-frame img { display:block; width:100%; max-height:430px; object-fit:contain; border-radius:15px; }
+    .upload { display:inline-block; padding:13px 20px; border-radius:30px; background:#f1e7f8; color:#986eaa; font-weight:700; cursor:pointer; margin:12px; }
+    input[type=file] { display:none; }
+    .gift { font-size:105px; display:inline-block; cursor:pointer; filter:drop-shadow(0 9px 10px #bb82a044); animation:bounce 1.8s infinite; user-select:none; }
+    .sparkles { font-size:27px; animation:twinkle 1.2s infinite alternate; }
+    @keyframes twinkle { to{opacity:.45;transform:scale(.78)} }
+    .letter { background:#fffdf6; border:2px solid #ead9bd; border-radius:19px; padding:22px; text-align:left; box-shadow:0 8px 28px #b88d7120; animation:letterReveal .8s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes letterReveal { from{opacity:0;transform:translateY(24px) scale(.96)} to{opacity:1;transform:translateY(0) scale(1)} }
+    .letter h3 { text-align:center; font:600 22px 'Playfair Display',serif; color:#b27d79; }
+    .letter p,.letter li { font-size:14px; line-height:1.8; }
+    .letter li { padding:4px 0; }
+    .cat-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:23px 0; }
+    .cat-option { width:100%; margin:0; padding:9px; border-radius:22px; background:linear-gradient(145deg,#fff,#fff3f7); border:2px solid #f1dce6; color:#96647c; overflow:hidden; box-shadow:0 7px 20px #d6a7ba22; animation:cardIn .6s both; }
+    .cat-option:nth-child(2){animation-delay:.1s}.cat-option:nth-child(3){animation-delay:.2s}.cat-option:nth-child(4){animation-delay:.3s}
+    @keyframes cardIn { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+    .cat-option img { width:100%; height:145px; object-fit:cover; border-radius:15px; display:block; transition:transform .45s; }
+    .cat-option span { display:block; font-size:14px; font-weight:700; margin:11px 0 5px; }
+    .cat-option small { font-size:11px; color:#b18b9d; font-weight:500; }
+    .cat-option:hover img { transform:scale(1.06); }
+    .cat-option.selected { border:2px solid #d77da2; background:#fff0f5; transform:scale(1.025); box-shadow:0 0 24px #e9a4c766; }
+    .cat-option.selected::after { content:"♥ YOUR CHOICE ♥"; display:block; color:#c76b91; font-size:10px; letter-spacing:1px; padding:9px 0 3px; }
+    #selection { background:linear-gradient(135deg,#fff1f6,#f5efff); border:1px dashed #e4b5cc; padding:14px; border-radius:18px; margin:18px 0; color:#a36c86; min-height:76px; }
+    #selection p { margin:5px 0; }
+    #selection.reveal { animation:selectionPop .65s cubic-bezier(.2,.9,.3,1.3) both; }
+    @keyframes selectionPop { 0%{opacity:0;transform:scale(.82) translateY(12px)} 65%{opacity:1;transform:scale(1.04) translateY(-3px)} 100%{transform:scale(1) translateY(0)} }
+    .chosen-art { font-size:58px; display:block; margin:4px auto 8px; animation:chosenBounce .9s ease both; filter:drop-shadow(0 6px 7px #d89bb344); }
+    @keyframes chosenBounce { 0%{transform:scale(.2) rotate(-25deg);opacity:0} 65%{transform:scale(1.2) rotate(8deg);opacity:1} 100%{transform:scale(1) rotate(0)} }
+    .confetti { position:fixed; top:-25px; z-index:20; pointer-events:none; animation:fall 4s linear forwards; }
+    @keyframes fall { to{transform:translateY(110vh) rotate(700deg);opacity:0} }
+    .credit { position:relative; z-index:1; text-align:center; margin:0 12px 20px; color:#a77b94; font-size:12px; letter-spacing:.4px; }
+    .ending-heart { display:inline-block; animation:heartBeat 1.1s ease-in-out infinite; }
+    @keyframes heartBeat { 0%,100%{transform:scale(1)} 15%{transform:scale(1.18)} 30%{transform:scale(1)} 45%{transform:scale(1.12)} }
+    @media(max-width:390px){ .cat-grid{gap:9px}.cat-option img{height:115px}.cat-option span{font-size:13px}.card{padding:22px 16px} }
+    @media(prefers-reduced-motion:reduce){ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important} }
+  </style>
+</head>
+<body>
+  <div id="decor" aria-hidden="true"></div>
+
+  <!-- Keep birthday-song.mp3 in the same folder as this file. -->
+  <audio id="birthdaySong" preload="auto" loop>
+    <source src="birthday-song.mp3.mpeg" type="audio/mpeg">
+  </audio>
+
+  <main>
+    <section class="screen active" id="s1">
+      <div class="card">
+        <div class="flower">🌷 🌸 🦋 🌸 🌷</div>
+        <div class="small">A little world made just for you</div>
+        <h1 class="script">Zainab</h1>
+        <h2 class="heading">A Special Day ♡</h2>
+        <div class="cake">🎂</div>
+        <p>Today is not just another day.<br>Someone wonderful was born today!</p>
+        <div style="font-size:27px">🎈 ✨ 🎀 🎈</div>
+        <button type="button" onclick="startBirthday()">OPEN YOUR SURPRISE ♡</button>
+        <p class="small">Made with love, just for you</p>
+      </div>
+    </section>
+
+    <section class="screen" id="s2">
+      <div class="card">
+        <div class="flower">💐 🌷 💐</div>
+        <div class="small">A little message from your friend</div>
+        <h1 class="script">Happy Birthday!</h1>
+        <h2 class="heading">Dear Zainab ♡</h2>
+        <div class="message">
+          <p>Some people make life a little more beautiful just by being in it. You are one of those people.</p>
+          <p>I hope your new chapter brings you endless happiness, beautiful memories, success and countless reasons to smile.</p>
+          <p>Never lose your beautiful smile. Keep growing, keep shining and always be yourself.</p>
+          <p><b>You deserve all the good things in this world! 💗</b></p>
+        </div>
+        <div style="font-size:28px;margin:15px">🌼 🦋 🌼</div>
+        <button type="button" onclick="next(3)">I HAVE ANOTHER SURPRISE 🎁</button>
+      </div>
+    </section>
+
+    <section class="screen" id="s3">
+      <div class="card">
+        <div class="flower">🌸 📸 🌸</div>
+        <div class="small">A memory worth keeping</div>
+        <h1 class="script">One More Thing...</h1>
+        <p>Some moments deserve their own little place. 💗</p>
+        <label class="upload" for="myPhoto">📷 PREVIEW A PHOTO</label>
+        <input type="file" id="myPhoto" accept="image/*">
+        <div class="photo-frame" id="photoArea">
+          <img src="zainab.jpg.jpeg" alt="A special memory for Zainab" onerror="this.style.display='none';this.parentElement.innerHTML='<div><div style=&quot;font-size:62px&quot;>🌷 📸 🌷</div><p>Add your picture as zainab.jpg beside index.html</p></div>'">
+        </div>
+        <p style="font-size:12px;color:#b17b91">TERE HISAB SE SELECT KAR SAKTI HAI DEKHNE KE LIYE</p>
+        <button type="button" onclick="next(4)">OPEN THE GIFT BOX ✨</button>
+      </div>
+    </section>
+
+    <section class="screen" id="s4">
+      <div class="card">
+        <div class="small">Something special is waiting</div>
+        <h1 class="script">A Little Gift</h1>
+        <p>Tap the gift box to reveal what's inside!</p>
+        <div class="sparkles">✨ ✨ ✨</div>
+        <div class="gift" id="giftBox" role="button" tabindex="0" aria-label="Open gift box" onclick="openGift()">🎁</div>
+        <div class="sparkles">🌟 ✨ 🌟</div>
+        <div id="islamicLetter" style="display:none">
+          <hr>
+          <div class="letter">
+            <h3>🌷 A Letter for Your Heart 🌷</h3>
+            <p>Dear Zainab,</p>
+            <p>On your special day, I wish you not only happiness in this world, but also peace in your heart and blessings in your life and Hereafter.</p>
+            <p><b>Some beautiful things to keep close to your heart:</b></p>
+            <ul>
+              <li>🤍 Guard your five daily Salah and make time for Allah.</li>
+              <li>📖 Read the Quran regularly and try to understand its meaning.</li>
+              <li>🤲 Make sincere duas and keep your trust in Allah.</li>
+              <li>🌸 Be kind to your parents, family and everyone around you.</li>
+              <li>💗 Give Sadaqah and help people whenever you can.</li>
+              <li>✨ Practise patience, gratitude, honesty and forgiveness.</li>
+              <li>🕊️ Keep your heart away from jealousy, hatred and unnecessary negativity.</li>
+              <li>🌙 Remember Allah through daily Dhikr and seek forgiveness.</li>
+            </ul>
+            <p>May Allah bless your time, protect you from harm, guide your steps, accept your duas and grant you goodness in this life and the Hereafter. Ameen.</p>
+            <p style="text-align:right"><b>With lots of duas 🤍</b></p>
+          </div>
+          <button type="button" onclick="next(5)">NOW, YOUR FINAL GIFT! 🎀</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="s5">
+      <div class="card">
+        <div class="flower">🌸 ✨ 🌷</div>
+        <div class="small">A little happiness, just for you</div>
+        <h1 class="script">Zainab's Gift Shop</h1>
+        <p>Every gift is special, but you get to choose your favourite! 💗</p>
+        <div id="finalBox" class="gift" role="button" tabindex="0" aria-label="Reveal gifts" onclick="revealCats()">🎁</div>
+        <p id="catHint">Tap the gift to unlock your surprises!</p>
+        <div id="catArea" style="display:none">
+          <h2 class="heading">Choose Your Favourite ♡</h2>
+          <p>Which little surprise would make you happiest?</p>
+          <div class="cat-grid">
+            <button class="cat-option" type="button" onclick="choose(this,'Fluffy Kitten 🐱','🐱','A tiny bundle of fluff, purrs and happiness!')">
+              <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=600" alt="Cute fluffy kitten" loading="lazy">
+              <span>Fluffy Kitten</span><small>A little bundle of love 🐾</small>
+            </button>
+            <button class="cat-option" type="button" onclick="choose(this,'Flower Bouquet 💐','💐','A bouquet to make your day bloom beautifully!')">
+              <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=600" alt="Beautiful flower bouquet" loading="lazy">
+              <span>Flower Bouquet</span><small>Flowers just for you 🌷</small>
+            </button>
+            <button class="cat-option" type="button" onclick="choose(this,'Birthday Cake 🍰','🎂','A sweet celebration with an extra sprinkle of joy!')">
+              <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600" alt="Beautiful birthday cake" loading="lazy">
+              <span>Birthday Cake</span><small>A sweet little celebration 🍰</small>
+            </button>
+            <button class="cat-option" type="button" onclick="choose(this,'Mystery Gift 🎁','🎁','A little mystery wrapped with lots of love!')">
+              <img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=600" alt="Beautiful wrapped gift" loading="lazy">
+              <span>Mystery Gift</span><small>A surprise waiting for you ✨</small>
+            </button>
+          </div>
+          <div id="selection" aria-live="polite"><div style="font-size:25px">💌</div><p>Your favourite gift will appear here!</p></div>
+          <button type="button" onclick="finish()">MAKE A WISH ✨</button>
+        </div>
+        <div id="ending" style="display:none">
+          <div style="font-size:65px">🎂 🐱 💗</div>
+          <h1 class="script">Happy Birthday Zainab!</h1>
+          <p>May your life always be filled with happiness, beautiful memories, endless blessings and love.</p>
+          <div class="flower">🌸 🦋 🌸</div>
+          <h2 class="heading">Keep Smiling, Beautiful! ♡</h2>
+          <p>With love, your bestie <span class="ending-heart">💗</span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <p class="credit">A little world of happiness, created with love by Shahid ♡</p>
+
+  <script>
+    "use strict";
+
+    const decorations = ["🌸","🌷","✨","🦋","💗","🎈","🌼"];
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    for (let i = 0; i < 28; i++) {
+      const el = document.createElement("span");
+      el.className = "float";
+      el.textContent = decorations[i % decorations.length];
+      el.style.left = Math.random() * 100 + "%";
+      el.style.fontSize = (17 + Math.random() * 20) + "px";
+      el.style.animationDuration = (9 + Math.random() * 12) + "s";
+      el.style.animationDelay = (-Math.random() * 18) + "s";
+      document.getElementById("decor").appendChild(el);
+    }
+
+    function next(number) {
+      document.querySelectorAll(".screen").forEach(screen => screen.classList.remove("active"));
+      const target = document.getElementById("s" + number);
+      if (target) target.classList.add("active");
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+    }
+
+    const song = document.getElementById("birthdaySong");
+
+    async function startBirthday() {
+      try {
+        await song.play();
+      } catch (error) {
+        console.error("Could not start the birthday song:", error);
+      }
+      next(2);
+      burst();
+    }
+
+    document.getElementById("myPhoto").addEventListener("change", function (event) {
+      const file = event.target.files[0];
+      if (!file || !file.type.startsWith("image/")) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const image = document.createElement("img");
+        image.src = e.target.result;
+        image.alt = "Your chosen birthday memory";
+        const area = document.getElementById("photoArea");
+        area.replaceChildren(image);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function burst(symbols = ["✨","✦","💗","🌸","⭐"], amount = 65) {
+      for (let i = 0; i < amount; i++) {
+        const el = document.createElement("span");
+        el.className = "confetti";
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.fontSize = (13 + Math.random() * 20) + "px";
+        el.style.animationDuration = (2 + Math.random() * 3) + "s";
+        document.body.appendChild(el);
+        window.setTimeout(() => el.remove(), 5500);
+      }
+    }
+
+    function openGift() {
+      const box = document.getElementById("giftBox");
+      if (box.dataset.opened === "true") return;
+      box.dataset.opened = "true";
+      box.textContent = "🎀";
+      document.getElementById("islamicLetter").style.display = "block";
+      burst(["✨","🌷","🤍","⭐","💗"], 85);
+    }
+
+    function revealCats() {
+      const box = document.getElementById("finalBox");
+      if (box.dataset.opened === "true") return;
+      box.dataset.opened = "true";
+      box.textContent = "🎀";
+      document.getElementById("catArea").style.display = "block";
+      document.getElementById("catHint").textContent = "Your surprises are unlocked! 🐾";
+      burst(["🐾","💗","✨","🌸"], 75);
+    }
+
+    let chosen = "";
+
+    function choose(button, value, icon, message) {
+      document.querySelectorAll(".cat-option").forEach(card => card.classList.remove("selected"));
+      button.classList.add("selected");
+      chosen = value;
+
+      const selection = document.getElementById("selection");
+      selection.classList.remove("reveal");
+      void selection.offsetWidth; // restart the reveal animation on every new choice
+      selection.innerHTML = "";
+      const art = document.createElement("span");
+      art.className = "chosen-art";
+      art.textContent = icon;
+      const title = document.createElement("p");
+      const strong = document.createElement("b");
+      strong.textContent = "You chose: " + value;
+      title.appendChild(strong);
+      const detail = document.createElement("p");
+      detail.textContent = message;
+      const wish = document.createElement("p");
+      wish.textContent = "Excellent choice, Zainab! 🌸";
+      selection.append(art, title, detail, wish);
+      selection.classList.add("reveal");
+
+      const celebration = {
+        "Fluffy Kitten 🐱": ["🐱","🐾","💗","✨"],
+        "Flower Bouquet 💐": ["🌷","🌸","🌼","🦋"],
+        "Birthday Cake 🍰": ["🎂","🍰","🧁","✨"],
+        "Mystery Gift 🎁": ["🎁","🎀","⭐","💗"]
+      };
+      burst(celebration[value] || ["✨","💗","🌸"], 58);
+    }
+
+    function finish() {
+      if (!chosen) {
+        const selection = document.getElementById("selection");
+        selection.textContent = "Choose your favourite gift first! 🐱";
+        selection.classList.remove("reveal");
+        void selection.offsetWidth;
+        selection.classList.add("reveal");
+        return;
+      }
+      document.getElementById("catArea").style.display = "none";
+      document.getElementById("finalBox").style.display = "none";
+      document.getElementById("catHint").style.display = "none";
+      document.getElementById("ending").style.display = "block";
+      burst(["💗","🌸","🎉","✨","🎀"], 100);
+    }
+
+    document.getElementById("giftBox").addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openGift();
+      }
+    });
+    document.getElementById("finalBox").addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        revealCats();
+      }
+    });
+  </script>
+</body>
+</html>
